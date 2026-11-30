@@ -214,6 +214,18 @@ The custom sidebar file explorer is driven strictly by `manifest.pages` (keyed b
 
 ## 8. Verification & Test Plan (Pre-Build)
 
+### Local CSS Lab Results
+
+A temporary Studio test page used `storage.type: 'self'` with a localStorage-backed mock API. The mock held a manifest, page records, and optional symbol data in one localStorage document; loading assembled the global data, global rules, and one page with its local rules into an SDK project. The lab exposed the raw `getProjectData()` payload, the editor's combined CSS, and the saved records for inspection. Its page sidebar used the mock registry, rather than Studio's built-in page list.
+
+- **Global styles: promising.** The demo supplied global rules shared by two pages and local rules for each page. The lab let users explicitly mark rules global or local and save them in the corresponding mock records. In the user's manual experiment, global styles appeared to work; switching between the two demo pages was also verified in the browser.
+- **Page storage: promising in the mock.** The lab saved the active full SDK page separately and reassembled a one-page project on load. The mock API tests covered page creation, independent page round-trips, preserving the other page and registry, moving a rule between scopes, and rejecting mismatched pages or duplicate rule identities.
+- **Page navigation caveat.** Studio's built-in page manager can add multiple in-memory pages, which the one-page mock save rejected. The lab replaced it with a registry-driven sidebar and remounted the editor after saving when switching pages. This did **not** test the planned `Pages.add`/select/remove lifecycle, undo clearing, or autosave suppression.
+- **Unused rules and identity remain open.** The mock preserved previously saved rules absent from the SDK payload; this does not establish whether the SDK purges unused rules or whether scope metadata survives SDK serialization. The prototype identified rules using selectors, state, and at-rule properties; that identity scheme needs validation before production use.
+- **Not covered.** The lab did not test a real server API, HFS, generated `global.css` and page output, publishing, change-aware saves, multiple-frame fidelity, symbol round-trips, legacy migration, or concurrent saves. The mock used generated demo IDs, not `AssetModel.uuid`.
+
+The temporary lab and its tests have been removed; the tests above document the experiment rather than a retained automated suite.
+
 Run these quick validation tests before building out the full backend:
 
 1. **Test 1 — Scope Metadata Persistence:** Use the plugin to mark rules global and page-local, save, switch pages, reload, and confirm the choices and rendered styles are preserved, including unused rules.
