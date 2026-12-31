@@ -51,6 +51,14 @@ export async function publishProject(
     );
   }
 
+  const editorData = project.editorData;
+  if (!editorData) {
+    throw customError(
+      500,
+      "Cannot publish: project editor data is unavailable.",
+    );
+  }
+
   // remove any deleted domains from the project environment
   project[projectEnv].domains = project[projectEnv].domains.filter(
     (d) => !d.deleted.active,
@@ -125,7 +133,7 @@ export async function publishProject(
   }
 
   // get the form validation data
-  const formFields = getFormFieldsFromEditorData(project.editorData);
+  const formFields = getFormFieldsFromEditorData(editorData);
 
   const formNames = [...new Set(formFields.map((v) => v.formName))];
 
@@ -161,7 +169,7 @@ export async function publishProject(
   // set the active publish
   await setActivePublish(publishId);
 
-  await createEditorSnapshot(projectId, projectEnv, project.editorData, user);
+  await createEditorSnapshot(projectId, projectEnv, editorData, user);
 
   await schedulePublishScreenshot(publishId, projectEnv, projectId);
   await scheduleCleanPublish(projectId);

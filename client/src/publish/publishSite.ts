@@ -1,6 +1,7 @@
 import { deleteApi, postApi } from "client/api/api";
 import { addToastError } from "client/components/ErrorSnackBar";
 import { showToastTop } from "client/components/ToastTop";
+import { exportProjectFiles } from "client/editor/exportProjectFiles";
 import { PublishApi } from "common/api/publish/publish";
 import { Editor } from "grapesjs";
 
@@ -10,9 +11,7 @@ export async function publishSite(
   type: "staging" | "production",
 ): Promise<PublishApi["PostResponse"] | null> {
   try {
-    const files = await editor.runCommand("studio:projectFiles", {
-      skipProject: true,
-    });
+    const files = await exportProjectFiles(editor);
 
     const body: PublishApi["PostBody"] = {
       projectId,

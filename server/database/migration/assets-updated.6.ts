@@ -75,6 +75,11 @@ async function moveAssets() {
 
     // setup editor data
     const editorData = project.editorData;
+    if (!editorData) {
+      console.log(
+        `Project ${projectId} has no editor data; migrating files only.`,
+      );
+    }
 
     // iterate through the assets directory
     const files = await readdir(oldDir);
@@ -111,13 +116,15 @@ async function moveAssets() {
         });
         assets.push(asset);
 
-        updateAssetUrl(asset, editorData);
+        if (editorData) {
+          updateAssetUrl(asset, editorData);
+        }
       } catch (err) {
         console.log(err);
       }
     }
 
-    for (const editorAsset of editorData.assets) {
+    for (const editorAsset of editorData?.assets ?? []) {
       if (
         editorAsset.src.startsWith("http://") ||
         editorAsset.src.startsWith("https://")
@@ -189,16 +196,18 @@ async function moveAssets() {
     }
 
     // save the editor data
-    await pCollection.updateOne(
-      {
-        projectId: project.projectId,
-      },
-      {
-        $set: {
-          editorData,
+    if (editorData) {
+      await pCollection.updateOne(
+        {
+          projectId: project.projectId,
         },
-      },
-    );
+        {
+          $set: {
+            editorData,
+          },
+        },
+      );
+    }
 
     if (assets.length > 0) {
       // insert the assets
@@ -209,7 +218,7 @@ async function moveAssets() {
 
 function updateAssetUrl(
   asset: AssetModel,
-  editorData: ProjectModel["editorData"],
+  editorData: NonNullable<ProjectModel["editorData"]>,
 ) {
   const currentUrl = `/assets/${asset.projectId}/${asset.displayName}`;
   const newUrl = asset.path;

@@ -32,6 +32,7 @@ export default defineConfig({
         home: "index.html",
         dashboard: "dashboard/index.html",
         editor: "dashboard/editor/index.html",
+        render: "render/index.html",
       },
       output: {
         assetFileNames: "resource/[name]-[hash].[ext]",

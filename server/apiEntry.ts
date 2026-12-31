@@ -31,6 +31,8 @@ import "server/utils/geoLocation";
 // imports for workers
 import "server/api/assets/worker";
 import "server/api/projects/queues/projectWorker";
+// registers the queue so it shows on the queue dashboard
+import "server/worker/render/queue";
 import "server/api/projects/snapshots/worker";
 import "server/api/publish/worker";
 

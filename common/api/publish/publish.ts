@@ -1,4 +1,5 @@
 import { EnvironmentTypes } from "common/models/projects/Environment";
+import { RenderedFile } from "common/models/projects/studio/render";
 import { Api } from "../api";
 
 export interface PublishApi extends Api {
@@ -13,7 +14,7 @@ export interface PublishApi extends Api {
 
     type: EnvironmentTypes;
 
-    files: { filename: string; content: string; mimeType: string }[];
+    files: RenderedFile[];
   };
 
   PostResponse: {

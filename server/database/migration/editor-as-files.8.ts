@@ -8,6 +8,7 @@ import { saveAsset } from "server/api/assets/saveAsset";
 import { updateManifest } from "server/api/studio/manifest/updateManifest";
 import { getCollection } from "server/database/mongodb";
 import { createSimpleId } from "server/utils/createId";
+import { scheduleProjectRender } from "server/worker/render/queue";
 
 const manifestAssetPath = "/.studio/manifest.json";
 
@@ -31,11 +32,6 @@ async function migrateProject(
     projectId: project.projectId,
     path: manifestAssetPath,
   });
-  if (existing && (!existing.uuid || !existing.isStudio)) {
-    throw new Error(
-      `Conflicting asset at ${manifestAssetPath} in ${project.projectId}.`,
-    );
-  }
 
   const assetId = existing?.uuid
     ? existing.uuid
@@ -58,7 +54,8 @@ async function migrateProject(
   // update the manifest on disk
   await updateManifest(project.projectId, asset.uuid, editorData);
 
-  // TODO: render the project html + css files
+  // TODO: save the rendered files with a follow up job
+  await scheduleProjectRender(project.projectId);
 }
 
 /**

@@ -1,13 +1,9 @@
-import { rteProseMirror } from "@grapesjs/studio-sdk-plugins";
 import { Editor } from "@grapesjs/studio-sdk-plugins/dist/types.js";
-import StudioEditor from "@grapesjs/studio-sdk/react";
 import { saveExternalAsset } from "client/assets/saveAssets";
 import { useCurrentUser } from "client/auth/userCurrentUser";
 import { useTheme } from "client/bootstrap/Theme";
 import { ErrorNames } from "common/custom-error/custom-error";
 import { EditorAsset } from "common/models/assets/EditorAsset";
-import customCodePlugin from "grapesjs-custom-code";
-import parserPostCSS from "grapesjs-parser-postcss";
 import { useEffect, useState } from "react";
 import Spinner from "react-bootstrap/Spinner";
 import { loadCurrentUser } from "../auth/user";
@@ -15,16 +11,10 @@ import { deleteAssets, uploadAssets } from "../projects/assets";
 import { getProject, saveProject } from "../projects/projects";
 import { useServiceWorker } from "../sw/useServiceWorker";
 import { canvasTweaksPlugin } from "./components/canvasTweaks";
-import { globalStyles } from "./defaultValues";
-import { customLayout, setupStruxtPlugin } from "./plugin";
+import { customLayout } from "./plugin";
+import { StruxtStudioEditor } from "./StruxtStudioEditor";
 
-// @ts-ignore
-import "@grapesjs/studio-sdk/style";
 import "client/bootstrap/bootstrap.scss";
-
-const licenseKey = location.hostname.includes("staging.struxt")
-  ? "1ec0231ce53b49dfa4d36dd2520cd5f288a40e1e231e4acca3d6c0bb59ba5f39"
-  : "39b0a964ef184394a659bb8015cc8822efcbe5c371a44a9f86883d45806f1065";
 
 export function EditorApp() {
   const {
@@ -287,24 +277,14 @@ function CustomEditor({
 
   return (
     <div id="editor-app" style={{ height: "100vh" }}>
-      <StudioEditor
+      <StruxtStudioEditor
         options={{
-          licenseKey,
           project: {
             type: "web",
             id: projectId,
           },
-          globalStyles,
           theme: theme,
           plugins: [
-            parserPostCSS,
-            customCodePlugin,
-            rteProseMirror?.init({
-              toolbar({ items }) {
-                return items.filter((item) => (item as any).id !== "image");
-              },
-            }),
-            setupStruxtPlugin,
             canvasTweaksPlugin(projectId),
             // handle adding external assets
             (editor: Editor) => {

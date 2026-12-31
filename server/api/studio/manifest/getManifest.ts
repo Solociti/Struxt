@@ -1,6 +1,7 @@
 import { StudioManifestModel } from "common/models/projects/studio/Manifest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { getProjectData } from "server/api/projects/getProject";
 import { hfsReadFile } from "server/hfs/readFile";
 import { ensureDir } from "server/utils/mkDir";
 import { getProjectStudioDir } from "server/utils/uploadDir";
@@ -30,8 +31,11 @@ export async function getProjectManifest(
   await ensureDir(studioDir);
 
   if (!existsSync(manifestPath)) {
+    // TODO: remove this fallback before updating
+    const project = await getProjectData(projectId);
+
     // return the default manifest
-    return new StudioManifestModel({});
+    return new StudioManifestModel(project.editorData);
   }
 
   // read the manifest file

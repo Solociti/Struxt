@@ -1,3 +1,4 @@
+import { customError } from "common/custom-error/custom-error";
 import { EditorSnapshotModel } from "common/models/projects/EditorSnapshot";
 import { saveProjectEditorData } from "../saveProject";
 import { createEditorSnapshot, saveEditorSnapshot } from "./saveEditorSnapshot";
@@ -13,6 +14,13 @@ export async function restoreSnapshot(
   user: { userId: string; displayName: string }
 ): Promise<boolean> {
   const project = await getProjectData(snapshot.projectId);
+
+  if (!project.editorData) {
+    throw customError(
+      500,
+      "Cannot restore snapshot: project editor data is unavailable.",
+    );
+  }
 
   // create a new snapshot for the project
   await createEditorSnapshot(

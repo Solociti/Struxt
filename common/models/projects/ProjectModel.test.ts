@@ -82,7 +82,12 @@ describe("ProjectModel", () => {
       },
       // editor data should not get transformed
       editorData: {
-        assets: [{}],
+        assets: [],
+        custom: { projectType: "site", id: "" },
+        pages: [],
+        styles: [],
+        symbols: [],
+        dataSources: [],
       },
     });
 
@@ -93,7 +98,7 @@ describe("ProjectModel", () => {
       storage: { maxBytes: 0 },
       editorData: {
         migrated: true,
-        assets: [{}],
+        assets: [],
         styles: [],
         pages: [],
         symbols: [],

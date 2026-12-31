@@ -37,6 +37,15 @@ No new slug-routing or stylesheet layout is required solely for this update.
 Preserve the current Studio export's filenames, HTML, CSS, global code, and
 asset behavior unless a change is required for safe persistence.
 
+### Headless rendering
+
+This supersedes the "no server-side renderer" statements in this plan for work
+that has no open editor, such as migration. The puppeteer container loads the
+manifest into the same Studio setup as the editor (`StruxtStudioEditor`), fetched
+from `web-host`, and calls `window.struxtRenderProject`. Jobs are queued with
+`scheduleProjectRender` on `project-render`. Saving the rendered files is not
+yet implemented.
+
 ## 2. Storage and Identity
 
 ```text
