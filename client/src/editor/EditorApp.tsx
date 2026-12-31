@@ -5,6 +5,7 @@ import { saveExternalAsset } from "client/assets/saveAssets";
 import { useCurrentUser } from "client/auth/userCurrentUser";
 import { useTheme } from "client/bootstrap/Theme";
 import { ErrorNames } from "common/custom-error/custom-error";
+import { EditorAsset } from "common/models/assets/EditorAsset";
 import customCodePlugin from "grapesjs-custom-code";
 import parserPostCSS from "grapesjs-parser-postcss";
 import { useEffect, useState } from "react";
@@ -20,7 +21,6 @@ import { customLayout, setupStruxtPlugin } from "./plugin";
 // @ts-ignore
 import "@grapesjs/studio-sdk/style";
 import "client/bootstrap/bootstrap.scss";
-import { EditorAsset } from "common/models/assets/EditorAsset";
 
 const licenseKey = location.hostname.includes("staging.struxt")
   ? "1ec0231ce53b49dfa4d36dd2520cd5f288a40e1e231e4acca3d6c0bb59ba5f39"

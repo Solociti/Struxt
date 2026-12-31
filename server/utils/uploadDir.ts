@@ -102,6 +102,10 @@ export function getProjectPublicDir(projectId: string) {
   return join(getProjectFilesDir(projectId), "public");
 }
 
+export function getProjectStudioDir(projectId: string) {
+  return join(getProjectFilesDir(projectId), ".studio");
+}
+
 /**
  * Get the asset directory for the given project
  *

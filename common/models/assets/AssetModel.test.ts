@@ -14,6 +14,8 @@ describe("AssetModel", () => {
       displayName: "",
       path: "",
       isExternalSrc: false,
+      isStudio: false,
+      readOnly: false,
       size: 0,
       dimensions: {
         width: 0,
@@ -45,6 +47,8 @@ describe("AssetModel", () => {
       projectId: "proj-456",
       displayName: "Logo",
       path: "/assets/logo.png",
+      isStudio: false,
+      readOnly: false,
       size: 1024,
       dimensions: {
         width: 100,
@@ -63,6 +67,8 @@ describe("AssetModel", () => {
       displayName: "Logo",
       path: "/assets/logo.png",
       isExternalSrc: false,
+      isStudio: false,
+      readOnly: false,
       size: 1024,
       dimensions: {
         width: 100,

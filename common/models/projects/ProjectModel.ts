@@ -52,6 +52,10 @@ export interface ProjectContextItem {
   deleted: UserModelAction;
 }
 
+export interface ProjectModelEditorData extends EditorData {
+  migrated?: true;
+}
+
 export class ProjectModel extends Model {
   /**
    * The project db id
@@ -108,18 +112,10 @@ export class ProjectModel extends Model {
 
   /**
    * The GrapesJS editor data
+   *
+   * @deprecated this is now saved as files instead of in the db
    */
-  public editorData: EditorData = {
-    assets: [],
-    styles: [],
-    pages: [],
-    symbols: [],
-    dataSources: [],
-    custom: {
-      projectType: "site",
-      id: "",
-    },
-  };
+  public editorData?: ProjectModelEditorData;
 
   /**
    * Staging specific settings
@@ -173,7 +169,21 @@ export class ProjectModel extends Model {
     if (data.editorData) {
       // don't run the mergeDeep on editorData.
       // this could cause multiple versions of the data being merged
-      this.editorData = data.editorData as EditorData;
+      this.editorData = mergeDeep(
+        {
+          migrated: true,
+          assets: [],
+          styles: [],
+          pages: [],
+          symbols: [],
+          dataSources: [],
+          custom: {
+            projectType: "site",
+            id: "",
+          },
+        } as ProjectModelEditorData,
+        data.editorData,
+      );
     }
 
     mergeDeep(this, data, ["staging", "production", "editorData"]);

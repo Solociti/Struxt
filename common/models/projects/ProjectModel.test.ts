@@ -13,14 +13,7 @@ describe("ProjectModel", () => {
       name: "",
       description: "",
       storage: { maxBytes: 0 },
-      editorData: {
-        assets: [],
-        styles: [],
-        pages: [],
-        symbols: [],
-        dataSources: [],
-        custom: { projectType: "site", id: "" },
-      },
+      editorData: undefined,
       context: [],
       staging: {
         forceSsl: true,
@@ -98,7 +91,15 @@ describe("ProjectModel", () => {
       name: "",
       description: "",
       storage: { maxBytes: 0 },
-      editorData: { assets: [{}] },
+      editorData: {
+        migrated: true,
+        assets: [{}],
+        styles: [],
+        pages: [],
+        symbols: [],
+        dataSources: [],
+        custom: { projectType: "site", id: "" },
+      },
       context: [],
       staging: {
         forceSsl: true,

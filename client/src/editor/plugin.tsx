@@ -1,17 +1,17 @@
 import { LayoutConfig } from "@grapesjs/studio-sdk";
 import AiChat from "client/aiPilot/AiChat";
+import { ThemeProvider } from "client/bootstrap/Theme";
 import ErrorBoundary from "client/components/ErrorBoundary";
 import MaterialIcon from "client/components/MaterialIcon";
 import { addFonts } from "client/fonts/addFonts";
 import { publishSite } from "client/publish/publishSite";
 import { setupURL } from "common/format/url";
+import { PermType, roles } from "common/models/user/Roles";
 import { Editor } from "grapesjs";
 import { createRoot } from "react-dom/client";
 import { registerComponents } from "./components/htmlElements";
 import launchIcon from "./components/icons/launch.svg?raw";
 import { registerImageViewer } from "./components/imageViewer";
-import { PermType, roles } from "common/models/user/Roles";
-import { ThemeProvider } from "client/bootstrap/Theme";
 
 /**
  * Setup the struxt customizations for the editor.

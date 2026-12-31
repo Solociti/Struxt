@@ -17,10 +17,22 @@ interface ReadFileOptions {
  * @param param1
  * @returns
  */
+export function hfsReadFile(
+  path: string,
+  options: ReadFileOptions & { encoding: BufferEncoding },
+): Promise<string>;
+export function hfsReadFile(
+  path: string,
+  options: ReadFileOptions & { encoding?: undefined },
+): Promise<Buffer>;
+export function hfsReadFile(
+  path: string,
+  options: ReadFileOptions,
+): Promise<string | Buffer>;
 export async function hfsReadFile(
   path: string,
   { restrictedTo, encoding }: ReadFileOptions,
-) {
+): Promise<string | Buffer> {
   if (restrictedTo) {
     if (!isPathInside(path, restrictedTo)) {
       throw new Error("Could not read the requested file.");

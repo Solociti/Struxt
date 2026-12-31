@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { stat } from "node:fs/promises";
 import { promisify } from "node:util";
 
 const mkdir = promisify(fs.mkdir);
@@ -16,4 +17,28 @@ export async function mkDirRecursive(dir: string) {
   }
 
   await mkdir(dir, { recursive: true });
+}
+
+/**
+ * Ensure a directory exists
+ *
+ * Optionally throw if not a directory
+ *
+ * @param dir
+ * @param throwIfFalse
+ * @returns
+ */
+export async function ensureDir(dir: string, throwIfFalse = false) {
+  await mkDirRecursive(dir);
+
+  const st = await stat(dir);
+  if (st.isDirectory()) {
+    return true;
+  }
+
+  if (throwIfFalse) {
+    throw new Error(`${dir} is not a directory`);
+  }
+
+  return false;
 }

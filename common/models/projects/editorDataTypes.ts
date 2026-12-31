@@ -1,6 +1,6 @@
 import { EditorAsset } from "../assets/EditorAsset";
 
-interface Asset {
+export interface Asset {
   type: string;
   src: string;
   unitDim: string;
@@ -9,7 +9,7 @@ interface Asset {
   id?: string;
 }
 
-interface Style {
+export interface Style {
   selectors: string[];
   selectorsAdd?: string;
   style: Record<string, string | number>;
@@ -65,14 +65,14 @@ interface Frame {
   id: string;
 }
 
-interface Page {
+export interface Page {
   name: string;
   frames: Frame[];
   id: string;
   settings?: Record<string, string>;
 }
 
-interface Symbol {
+export interface Symbol {
   tagName: string;
   type: string;
   classes: string[];
@@ -82,7 +82,7 @@ interface Symbol {
   __symbols?: string[];
 }
 
-interface ProjectSettings {
+export interface ProjectSettings {
   slug: string;
   title: string;
   description: string;
